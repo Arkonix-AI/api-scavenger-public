@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — API Scavenger</title>
+  <style>
+    :root {
+      --bg: #080d12;
+      --card: #131e2a;
+      --border: #223447;
+      --cyan: #00e5ff;
+      --acid: #b8ff00;
+      --text: #e8f1f8;
+      --muted: #8ea4b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 36px 20px 64px; }
+    a { color: var(--cyan); text-decoration: none; }
+    .back { display: inline-block; margin-bottom: 18px; font-size: 14px; }
+    h1 { font-size: 30px; margin-bottom: 6px; }
+    .updated { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; margin-bottom: 16px;
+    }
+    h2 { font-size: 17px; color: var(--cyan); margin-bottom: 8px; }
+    p, li { color: var(--text); font-size: 14px; }
+    ul { padding-left: 20px; margin-top: 6px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(0, 229, 255, 0.1); padding: 1px 5px; border-radius: 4px; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to API Scavenger</a>
+    <h1>API Scavenger — Privacy Policy</h1>
+    <p class="updated">Last updated: December 2026</p>
+
+    <div class="card">
+      <h2>Overview</h2>
+      <p>
+        API Scavenger is a local-first, Bring-Your-Own-Key (BYOK) Android application.
+        Arkonix-AI operates <strong>no backend servers</strong>, collects <strong>no analytics or telemetry</strong>,
+        and does <strong>not</strong> have access to your API keys, chat history, memories, or skill packs.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>1. Data Stored On Your Device</h2>
+      <ul>
+        <li><strong>API Keys:</strong> Stored locally in Android Keystore using <code>EncryptedSharedPreferences</code> (AES256-SIV / AES256-GCM) with <code>android:allowBackup="false"</code> so keys are excluded from Android cloud backups.</li>
+        <li><strong>Chats, Memory Vault &amp; Skill Packs:</strong> Stored locally on your device in an on-device SQLite database. You can export (<code>memories.md</code>) or permanently delete your memories and chat threads at any time inside the app.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Third-Party AI Providers</h2>
+      <p>
+        When you send a prompt, use optional AI Unsalad rewriting, or enable background memory extraction,
+        your prompt and relevant context are sent <strong>directly from your device</strong> to the third-party AI provider you configured:
+      </p>
+      <ul>
+        <li><strong>User-Configured Providers:</strong> Groq, Google AI Studio (Gemini), NVIDIA NIM, OpenRouter, GitHub Models, OVHcloud AI, OpenAI, Mistral, Cerebras, or your own self-hosted Ollama / LM Studio endpoint. Each provider's own privacy policy and terms of service govern data sent to them.</li>
+        <li><strong>Pollinations (Optional Keyless Starter):</strong> When enabled with no keyed provider active or during fallback, prompts are sent to Pollinations (<code>https://text.pollinations.ai/openai</code>). You can disable it anytime in Key Vault.</li>
+        <li><strong>Tier-1 Core Profile Guard:</strong> Every provider is badged in Key Vault with its data policy. API Scavenger automatically strips your Tier-1 Core Profile before sending requests to Pollinations or providers flagged as training on free-tier data.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. Web Grounding, Remote Catalog &amp; Tools</h2>
+      <ul>
+        <li><strong>Live Web Grounding &amp; Search:</strong> When enabled, Gemini routes use Google's native Search Grounding; other routes send cleaned search queries directly from your device to whichever search backend you configured (Tavily, self-hosted SearXNG, Exa, Serper, or keyless DuckDuckGo fallback).</li>
+        <li><strong><code>fetch_url</code> &amp; Remote MCP:</strong> <code>fetch_url</code> fetches only the public URL requested (blocking local/private network IPs). Remote MCP servers are disabled by default (behind Advanced Mode) and only receive calls if you explicitly add and enable them.</li>
+        <li><strong>Remote Model Catalog:</strong> Periodically fetches a static read-only <code>catalog.json</code> file from GitHub to update default model IDs and deprecated model lists; no personal data or API keys are sent.</li>
+        <li><strong>Prompt-Injection Guardrail:</strong> Whenever external web or MCP content enters a turn, side-effect tools (saving/editing/deleting memories, saving skills, changing settings, or calling MCP tools) require your explicit 1-tap approval.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>4. Optional LAN <code>/v1</code> Wi-Fi Proxy</h2>
+      <p>
+        The LAN proxy is hidden behind Advanced Mode and <strong>OFF by default</strong>. When explicitly started by you,
+        your device listens on your local Wi-Fi network (protected by an auto-generated Bearer token) so your own devices on the same private network can route requests through your configured providers.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>5. Contact &amp; Security Reports</h2>
+      <p>
+        For privacy questions, bug reports, or security disclosures, please open an issue on the
+        <a href="https://github.com/Arkonix-AI/api-scavenger-public/issues">API Scavenger Public Issues page</a>.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
