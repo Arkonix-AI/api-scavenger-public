@@ -6,13 +6,13 @@
   <title>Privacy Policy — API Scavenger</title>
   <style>
     :root {
-      --bg: #080d12;
-      --card: #131e2a;
-      --border: #223447;
-      --cyan: #00e5ff;
-      --acid: #b8ff00;
-      --text: #e8f1f8;
-      --muted: #8ea4b8;
+      --bg: #060a14;
+      --card: #121c30;
+      --border: #1f3354;
+      --cyan: #00f0ff;
+      --acid: #39ff14;
+      --text: #e6f4ff;
+      --muted: #7b93b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -34,7 +34,7 @@
     li { margin-bottom: 6px; }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: rgba(0, 229, 255, 0.1); padding: 1px 5px; border-radius: 4px; font-size: 13px;
+      background: rgba(0, 240, 255, 0.1); padding: 1px 5px; border-radius: 4px; font-size: 13px;
     }
   </style>
 </head>
@@ -47,6 +47,9 @@
     <div class="card">
       <h2>Overview</h2>
       <p>
+        <strong>No API Scavenger cloud backend. User-controlled connections to external AI services. Local application memory and configuration.</strong>
+      </p>
+      <p style="margin-top: 8px;">
         API Scavenger is a local-first, Bring-Your-Own-Key (BYOK) Android application.
         Arkonix-AI operates <strong>no backend servers</strong>, collects <strong>no analytics or telemetry</strong>,
         and does <strong>not</strong> have access to your API keys, chat history, memories, or skill packs.
@@ -65,22 +68,23 @@
       <h2>2. Third-Party AI Providers</h2>
       <p>
         When you send a prompt, use optional AI Unsalad rewriting, or enable background memory extraction,
-        your prompt and relevant context are sent <strong>directly from your device</strong> to the third-party AI provider you configured:
+        your prompt and relevant context are sent <strong>directly from your device</strong> over HTTPS to the third-party AI provider you configured:
       </p>
       <ul>
         <li><strong>User-Configured Providers:</strong> Groq, Google AI Studio (Gemini), NVIDIA NIM, OpenRouter, GitHub Models, OVHcloud AI, OpenAI, Mistral, Cerebras, or your own self-hosted Ollama / LM Studio endpoint. Each provider's own privacy policy and terms of service govern data sent to them.</li>
         <li><strong>Pollinations (Optional Keyless Starter):</strong> When enabled with no keyed provider active or during fallback, prompts are sent to Pollinations (<code>https://text.pollinations.ai/openai</code>). You can disable it anytime in Key Vault.</li>
-        <li><strong>Tier-1 Core Profile Guard:</strong> Every provider is badged in Key Vault with its data policy. API Scavenger automatically strips your Tier-1 Core Profile before sending requests to Pollinations or providers flagged as training on free-tier data.</li>
+        <li><strong>Tier 1 &amp; Tier 2 Memory Guard:</strong> Every provider is badged in Key Vault with its data policy. API Scavenger automatically strips <strong>both</strong> your Tier 1 Core Profile and Tier 2 Memory Vault facts before sending requests to Pollinations or providers flagged as training on free-tier data.</li>
       </ul>
     </div>
 
     <div class="card">
-      <h2>3. Web Grounding, Remote Catalog &amp; Tools</h2>
+      <h2>3. Web Grounding, Remote Catalog &amp; Agent Guardrails</h2>
       <ul>
-        <li><strong>Live Web Grounding &amp; Search:</strong> When enabled, Gemini routes use Google's native Search Grounding; other routes send cleaned search queries directly from your device to whichever search backend you configured (Tavily, self-hosted SearXNG, Exa, Serper, or keyless DuckDuckGo fallback).</li>
-        <li><strong><code>fetch_url</code> &amp; Remote MCP:</strong> <code>fetch_url</code> fetches only the public URL requested (blocking local/private network IPs). Remote MCP servers are disabled by default (behind Advanced Mode) and only receive calls if you explicitly add and enable them.</li>
+        <li><strong>Live Web Grounding &amp; Search:</strong> When enabled with a Gemini key (and no dedicated search API key), API Scavenger prefers Google's native Search Grounding; otherwise it sends cleaned search queries directly from your device to whichever search backend you configured (Tavily, self-hosted SearXNG, Exa, Serper, or keyless DuckDuckGo fallback).</li>
+        <li><strong><code>fetch_url</code> &amp; Remote MCP:</strong> <code>fetch_url</code> enforces HTTPS on public hosts and blocks localhost/private LAN/metadata IPs. Remote MCP servers are disabled by default (behind Advanced Mode) and only receive calls if you explicitly add and enable them.</li>
         <li><strong>Remote Model Catalog:</strong> Periodically fetches a static read-only <code>catalog.json</code> file from GitHub to update default model IDs and deprecated model lists; no personal data or API keys are sent.</li>
-        <li><strong>Prompt-Injection Guardrail:</strong> Whenever external web or MCP content enters a turn, side-effect tools (saving/editing/deleting memories, saving skills, changing settings, or calling MCP tools) require your explicit 1-tap approval.</li>
+        <li><strong>Cross-Turn Prompt-Injection Guardrail:</strong> Whenever external web or MCP content enters a turn, side-effect tools require your explicit 1-tap approval, and background memory/skill learning is suppressed on that turn.</li>
+        <li><strong>In-App AI Content Reporting:</strong> You can tap the Flag button under any assistant reply to immediately hide/redact offensive output locally and optionally open a safety report issue (without auto-attaching private prompts).</li>
       </ul>
     </div>
 
@@ -88,7 +92,7 @@
       <h2>4. Optional LAN <code>/v1</code> Wi-Fi Proxy</h2>
       <p>
         The LAN proxy is hidden behind Advanced Mode and <strong>OFF by default</strong>. When explicitly started by you,
-        your device listens on your local Wi-Fi network (protected by an auto-generated Bearer token) so your own devices on the same private network can route requests through your configured providers.
+        your device listens on your local Wi-Fi network (protected by an auto-generated Bearer token and a 12-connection cap) so your own devices on the same private network can route requests through your configured providers.
       </p>
     </div>
 

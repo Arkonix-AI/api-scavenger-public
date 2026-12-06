@@ -3,74 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>API Scavenger — Local-First Android AI Router & Agent</title>
-  <meta name="description" content="Pool free LLM tiers, hoard local SQLite FTS memory, ration tokens with Ration Mode & Unsalad, and run Hermes-style SKILL.md workflows directly on Android." />
+  <title>API Scavenger — Your AI. Your Providers. Your Rules.</title>
+  <meta name="description" content="An Android-first personal AI agent and intelligent multi-provider model router. Pool free tiers with automatic 429 failover, local SQLite FTS memory, Ration Mode, Compress, live AI theming, and an optional Wi-Fi /v1 gateway." />
   <style>
     :root {
-      --bg: #080d12;
-      --surface: #0f1720;
-      --card: #131e2a;
-      --border: #223447;
-      --cyan: #00e5ff;
-      --acid: #b8ff00;
-      --text: #e8f1f8;
-      --muted: #8ea4b8;
+      --bg: #060a14;
+      --surface: #0b1221;
+      --card: #121c30;
+      --border: #1f3354;
+      --cyan: #00f0ff;
+      --cyan-dark: #072b3a;
+      --acid: #39ff14;
+      --acid-dark: #0d3312;
+      --text: #e6f4ff;
+      --muted: #7b93b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top center, #0e2230 0%, var(--bg) 52%);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.14) 0%, transparent 48%),
+        linear-gradient(rgba(31, 51, 84, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31, 51, 84, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
     }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
     header {
       display: flex; flex-direction: column; align-items: center; text-align: center;
-      padding: 24px 0 36px; border-bottom: 1px solid var(--border);
+      padding: 28px 0 38px; border-bottom: 1px solid var(--border);
     }
     .icon {
-      width: 96px; height: 96px; border-radius: 24px;
-      border: 2px solid rgba(0, 229, 255, 0.55);
-      box-shadow: 0 0 28px rgba(0, 229, 255, 0.22);
+      width: 104px; height: 104px; border-radius: 26px;
+      border: 2px solid rgba(0, 240, 255, 0.65);
+      box-shadow: 0 0 34px rgba(0, 240, 255, 0.25), 0 0 12px rgba(57, 255, 20, 0.15);
       margin-bottom: 18px; object-fit: cover;
     }
     .badge {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px; font-weight: 700; color: var(--acid);
-      background: rgba(184, 255, 0, 0.1); border: 1px solid rgba(184, 255, 0, 0.4);
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+      background: var(--acid-dark); border: 1px solid rgba(57, 255, 20, 0.45);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; letter-spacing: 0.4px;
     }
-    h1 { font-size: clamp(28px, 5vw, 42px); letter-spacing: -0.5px; margin-bottom: 10px; }
-    .subtitle { max-width: 640px; color: var(--muted); font-size: 16px; margin-bottom: 24px; }
+    h1 {
+      font-size: clamp(30px, 5.5vw, 46px); letter-spacing: -0.6px; margin-bottom: 6px;
+      background: linear-gradient(90deg, #e6f4ff 0%, #00f0ff 65%, #39ff14 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .tagline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--cyan); font-size: 15px; font-weight: 700; margin-bottom: 14px;
+    }
+    .subtitle { max-width: 680px; color: var(--muted); font-size: 16px; margin-bottom: 26px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     .btn {
-      display: inline-block; padding: 12px 22px; border-radius: 10px;
-      font-weight: 700; font-size: 14px; text-decoration: none; transition: opacity .15s;
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px;
+      font-weight: 700; font-size: 14px; text-decoration: none; transition: transform .12s, opacity .15s;
     }
-    .btn:hover { opacity: 0.9; }
-    .btn-primary { background: var(--cyan); color: #031926; }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--cyan); color: #031926;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.28);
+    }
     .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .pills {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 22px;
+    }
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; color: var(--muted); background: var(--surface);
+      border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px;
+    }
+    .pill strong { color: var(--cyan); }
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 16px; margin-top: 34px;
     }
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px;
+      border-radius: 14px; padding: 20px; transition: border-color .15s;
     }
+    .card:hover { border-color: rgba(0, 240, 255, 0.55); }
     .card h3 {
-      color: var(--cyan); font-size: 15px; margin-bottom: 8px;
+      color: var(--cyan); font-size: 14px; margin-bottom: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     .card p { color: var(--muted); font-size: 14px; }
-    .trust {
-      margin-top: 28px; background: rgba(0, 229, 255, 0.06);
-      border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 14px; padding: 18px 20px;
+    .highlight {
+      margin-top: 24px; background: linear-gradient(135deg, rgba(7, 43, 58, 0.72), rgba(18, 28, 48, 0.92));
+      border: 1px solid rgba(0, 240, 255, 0.45); border-radius: 16px; padding: 22px;
     }
-    .trust h2 { font-size: 16px; color: var(--acid); margin-bottom: 8px; }
+    .highlight h2 {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px; color: var(--cyan); margin-bottom: 8px;
+    }
+    .highlight p { color: var(--text); font-size: 14px; }
+    .trust {
+      margin-top: 22px; background: rgba(13, 51, 18, 0.32);
+      border: 1px solid rgba(57, 255, 20, 0.35); border-radius: 16px; padding: 22px;
+    }
+    .trust h2 {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px; color: var(--acid); margin-bottom: 10px;
+    }
     .trust ul { padding-left: 18px; color: var(--text); font-size: 14px; }
-    .trust li { margin-bottom: 6px; }
+    .trust li { margin-bottom: 7px; }
+    .verify-box {
+      margin-top: 22px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .verify-box h2 {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px; color: var(--cyan); margin-bottom: 6px;
+    }
+    .verify-box p { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(0, 240, 255, 0.1); color: var(--text);
+      padding: 2px 6px; border-radius: 5px; font-size: 12px;
+    }
     footer {
       margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
       display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between;
@@ -83,16 +137,24 @@
   <div class="wrap">
     <header>
       <img src="icon.png" alt="API Scavenger" class="icon" />
-      <div class="badge">ANDROID · LOCAL-FIRST · BYOK · v0.9.0</div>
+      <div class="badge">ANDROID 8–16 · LOCAL-FIRST · BYOK · v0.9.1 BETA</div>
       <h1>API Scavenger</h1>
+      <div class="tagline">Your AI. Your providers. Your rules.</div>
       <p class="subtitle">
-        A native Android AI router &amp; agent that pools your free-tier LLM APIs with automatic failover,
-        on-device SQLite FTS memory, Ration Mode token saving, live web grounding, and Hermes-style Skill Packs.
+        A native Android personal AI agent &amp; intelligent model router. Pool your free-tier LLM APIs with automatic
+        429 failover, on-device SQLite FTS memory, Ration Mode &amp; 1-tap Compress, live web grounding,
+        modular Skill Packs, and an AI that can restyle &amp; configure itself safely.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/Arkonix-AI/api-scavenger-public/releases">Download APK (Releases)</a>
+        <a class="btn btn-primary" href="https://github.com/Arkonix-AI/api-scavenger-public/releases/latest">Download Signed APK</a>
         <a class="btn btn-outline" href="privacy.html">Privacy Policy</a>
         <a class="btn btn-outline" href="https://github.com/Arkonix-AI/api-scavenger-public/issues">Feedback &amp; Issues</a>
+      </div>
+      <div class="pills">
+        <span class="pill"><strong>2.2 MB</strong> R8 Release APK</span>
+        <span class="pill"><strong>0</strong> Cloud Backend / Analytics</span>
+        <span class="pill"><strong>76/76</strong> Automated Tests</span>
+        <span class="pill"><strong>API 36</strong> Android 16 Ready</span>
       </div>
     </header>
 
@@ -100,53 +162,76 @@
       <div class="card">
         <h3>// SMART WATERFALL ROUTER</h3>
         <p>
-          Bring your own free keys (Groq, Google AI Studio, NVIDIA NIM, OpenRouter :free, GitHub Models, OVHcloud, or local Ollama).
-          Hops past 429 rate limits automatically with a 75s global timeout and mid-stream safety.
+          Bring your own free keys (Groq, Google AI Studio, NVIDIA NIM, OpenRouter :free, GitHub Models, Cerebras, Mistral, or local Ollama).
+          Interleaved 12-hop failover dodges 429 rate limits automatically with live latency telemetry &amp; a Free-First Wallet Guard.
         </p>
       </div>
       <div class="card">
-        <h3>// LOCAL SQLITE FTS MEMORY</h3>
+        <h3>// TWO-TIER LOCAL MEMORY</h3>
         <p>
-          Two-tier on-device memory: an editable Tier 1 Core Profile plus a day-grouped, full-text searchable Tier 2 Episodic Vault.
-          Export or wipe anytime.
+          Editable Tier 1 Core Profile + day-grouped, full-text searchable SQLite FTS Tier 2 Episodic Vault.
+          Export to Markdown or wipe anytime. Both tiers are strictly stripped before public/free-training providers.
         </p>
       </div>
       <div class="card">
-        <h3>// RATION MODE &amp; UNSALAD</h3>
+        <h3>// RATION, COMPRESS &amp; UNSALAD</h3>
         <p>
-          1-tap Ration Mode slashes token burn with terse replies and rolling context capsules.
+          1-tap Ration Mode slashes token burn; 1-tap <code>Compress</code> folds long chats into compact Rolling Capsules on demand;
           Unsalad fixes messy mobile typos locally (0 API tokens) with 1-tap Undo.
         </p>
       </div>
       <div class="card">
         <h3>// LIVE WEB GROUNDING</h3>
         <p>
-          Native Google Search Grounding on Gemini plus fast multi-backend search (Tavily, self-hosted SearXNG, Exa, Serper, and keyless DuckDuckGo fallback) on every other provider.
+          Automatically prefers native Google Search Grounding when a Gemini key is configured, plus a fast multi-backend
+          fallback chain (Tavily, self-hosted SearXNG, Exa, Serper, DuckDuckGo) with tappable source chips.
         </p>
       </div>
       <div class="card">
-        <h3>// HERMES SKILL.MD PACKS</h3>
+        <h3>// MODULAR SKILL.MD PACKS</h3>
         <p>
-          Create, inspect, and refine modular Markdown skills directly in chat with automatic versioning and 1-tap Rollback.
-          Optional Advanced Mode unlocks /council, parallel workers, Remote MCP, and a local Wi-Fi /v1 proxy.
+          Create, inspect, refine, toggle, or roll back Markdown skills directly in chat with automatic versioning.
+          Optional Advanced Mode unlocks <code>/council</code>, parallel workers, Remote MCP, and background skill learning.
         </p>
       </div>
       <div class="card">
-        <h3>// SELF-CONFIGURING AGENT</h3>
+        <h3>// SELF-CONFIGURING &amp; LIVE THEMING</h3>
         <p>
-          Ask the agent to check your settings, explain any feature, organize memories, or tune routing and display preferences — all with strict safety guardrails.
+          Ask the AI to inspect settings, troubleshoot issues, or restyle the app's theme, custom accent colors, and ambient effects
+          (Snow, Cyber Rain, Embers, Starfield) — protected by automatic WCAG &ge;4.5:1 contrast guardrails and offline 1-tap Reset.
         </p>
       </div>
     </section>
 
+    <section class="highlight">
+      <h2>// PORTABLE WI-FI AI GATEWAY (OPTIONAL ADVANCED MODE)</h2>
+      <p>
+        Turn your Android phone into a pocket multi-provider AI router on your local Wi-Fi. Exposes both OpenAI
+        (<code>/v1/chat/completions</code>) and Anthropic (<code>/v1/messages</code>) endpoints protected by a generated
+        <code>scav_...</code> Bearer token so your laptop's coding tools can ride your phone's free-tier failover engine.
+      </p>
+    </section>
+
     <section class="trust">
-      <h2>Built-In Privacy &amp; Security Guardrails</h2>
+      <h2>// PRIVACY, SECURITY &amp; AGENT GUARDRAILS</h2>
       <ul>
-        <li><strong>Zero Cloud Backend:</strong> No API Scavenger servers, no accounts, no telemetry or analytics. Prompts go directly from your phone to the providers you choose.</li>
-        <li><strong>Encrypted Key Vault:</strong> API keys stay on-device in Android Keystore (<code>EncryptedSharedPreferences</code>), excluded from cloud backups.</li>
-        <li><strong>Data-Policy Badges &amp; Tier-1 Guard:</strong> Every provider is clearly labeled; your Tier 1 Core Profile is automatically withheld from Pollinations and free-tier training providers.</li>
-        <li><strong>Prompt-Injection Taint Guard:</strong> Whenever external web or MCP content enters a chat turn, side-effect tools pause for a 1-tap <em>Allow Once / Deny</em> confirmation.</li>
+        <li><strong>No Scavenger Cloud Backend:</strong> User-controlled connections directly from your phone to external AI services you choose. Zero developer servers, zero accounts, zero tracking.</li>
+        <li><strong>Encrypted Key Vault:</strong> Keys stay on-device in Android Keystore (<code>EncryptedSharedPreferences</code>) with <code>android:allowBackup="false"</code>.</li>
+        <li><strong>Tier 1 &amp; Tier 2 Memory Guard:</strong> Personal memory is automatically stripped before sending to Pollinations or free-training providers — even mid-failover.</li>
+        <li><strong>Cross-Turn Prompt-Injection Taint Guard:</strong> When external web/URL/MCP content enters a turn, side-effect tools pause for 1-tap <em>Allow Once / Deny</em> approval, and background memory/skill learning is suppressed.</li>
+        <li><strong>Auto-Heal Permission Containment:</strong> Background skill updates and Auto-Heal can never silently widen tool or MCP permissions without manual approval.</li>
       </ul>
+    </section>
+
+    <section class="verify-box">
+      <h2>// VERIFY YOUR DOWNLOAD (SIGNED RELEASE)</h2>
+      <p>
+        Every official beta release on GitHub Releases is signed with the Arkonix-AI release key and published alongside
+        its <code>SHA-256</code> checksum so you can verify the APK hasn't been tampered with before installing.
+      </p>
+      <p>
+        Zero hardcoded API keys · Zero background analytics · Verifiable with any Android packet/DNS monitor.
+      </p>
     </section>
 
     <footer>
@@ -154,7 +239,8 @@
       <div>
         <a href="privacy.html">Privacy Policy</a> ·
         <a href="catalog.json">Model Catalog JSON</a> ·
-        <a href="https://github.com/Arkonix-AI/api-scavenger-public/releases">Releases</a>
+        <a href="https://github.com/Arkonix-AI/api-scavenger-public/releases">Releases</a> ·
+        <a href="https://github.com/Arkonix-AI/api-scavenger-public/issues">Issues</a>
       </div>
     </footer>
   </div>
