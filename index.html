@@ -112,18 +112,31 @@
     .trust ul { padding-left: 18px; color: var(--text); font-size: 14px; }
     .trust li { margin-bottom: 7px; }
     .verify-box {
-      margin-top: 22px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px 20px;
+      margin: 24px auto; background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; max-width: 600px; text-align: center;
+      transition: border-color .15s;
+    }
+    .verify-box:hover {
+      border-color: rgba(0, 240, 255, 0.55);
     }
     .verify-box h2 {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 14px; color: var(--cyan); margin-bottom: 6px;
+      font-size: 14px; color: var(--cyan); margin-bottom: 8px;
     }
     .verify-box p { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       background: rgba(0, 240, 255, 0.1); color: var(--text);
       padding: 2px 6px; border-radius: 5px; font-size: 12px;
+      word-break: break-all;
+    }
+    .verify-box a {
+      color: var(--cyan); text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color .12s;
+    }
+    .verify-box a:hover {
+      border-bottom-color: var(--cyan);
     }
     footer {
       margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
