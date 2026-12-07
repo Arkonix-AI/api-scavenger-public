@@ -129,6 +129,19 @@
       border-radius: 6px;
       display: inline-block;
     }
+    .verify-box .btn-sm {
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      margin-left: 8px;
+    }
+    .verify-box .btn-sm:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    .sha-hash {
+      display: inline-block;
+      max-width: 200px;
+    }
     footer {
       margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
       display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between;
@@ -207,7 +220,8 @@
 
     <section class="verify-box">
       <strong>APK SHA-256:</strong>
-      <code>bd694c4a804e8fe0bfd84a209b68f2b858f381d4a93fa607664dd52989174ad2</code>
+      <code class="sha-hash">bd694c4a804e8fe0bfd84a209b68f2b858f381d4a93fa607664dd52989174ad2</code>
+      <a class="btn btn-primary btn-sm" href="https://github.com/Arkonix-AI/api-scavenger-public/releases/download/v0.9.3/api-scavenger-v0.9.3.apk">Download</a>
     </section>
 
     <section class="highlight">
