@@ -19,49 +19,6 @@
 
 ---
 
-## Screenshots
-
-<table>
-  <tr>
-    <td align="center" width="25%">
-      <img src="screenshots/01_chat_main.png" alt="Main Chat" /><br/>
-      <sub><b>Main Chat &amp; Markdown</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/02_route_ladder.png" alt="Route Ladder" /><br/>
-      <sub><b>Multi-Provider Route Ladder</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/03_council_action.png" alt="Council Mode" /><br/>
-      <sub><b><code>/council</code> Parallel Reasoning</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/04_key_vault.png" alt="Key Vault" /><br/>
-      <sub><b>Encrypted Key Vault</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="25%">
-      <img src="screenshots/03_skill_packs.png" alt="Skill Packs" /><br/>
-      <sub><b>Modular <code>SKILL.md</code> Packs</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/04_skill_learned_action.png" alt="Self-Learning Skills" /><br/>
-      <sub><b>Self-Learning &amp; Security Gate</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/01_live_theme_magic.png" alt="Live AI Theming" /><br/>
-      <sub><b>AI-Driven Live Theming</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/cyberpunk_rain_complete.png" alt="Cyberpunk Rain Theme" /><br/>
-      <sub><b>Ambient Effects (Cyber Rain)</b></sub>
-    </td>
-  </tr>
-</table>
-
----
-
 ## What's New (`v0.9.4`)
 
 - **Hermes Agent (`agentskills.io`) Skill Parity:** Full `agentskills.io` frontmatter (`category`, `tags`, `metadata.hermes.*`, `requires_toolsets`, multi-line descriptions), a Tier 0 skill catalog, atomic path-traversal-safe Tier 2 reference files (`skills/<slug>/references/`), and dynamic native tool unlocking on `skill_read`.
