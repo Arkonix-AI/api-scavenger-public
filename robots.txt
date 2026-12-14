@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arkonix-ai.github.io/api-scavenger-public/sitemap.xml
