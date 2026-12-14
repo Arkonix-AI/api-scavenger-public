@@ -154,21 +154,21 @@
   <div class="wrap">
     <header>
       <img src="icon.png" alt="API Scavenger" class="icon" />
-      <div class="badge">ANDROID 8–16 · LOCAL-FIRST · BYOK · v0.9.3</div>
+      <div class="badge">ANDROID 8–16 · LOCAL-FIRST · BYOK · v0.9.4</div>
       <h1>API Scavenger</h1>
       <div class="tagline">Your AI. Your providers. Your rules.</div>
       <p class="subtitle">
         A native Android personal AI agent &amp; intelligent multi-provider model router. Pool free tiers with automatic 429 failover, local SQLite FTS memory, Quota-Safe Fleet Profiler, and modality-aware <code>/council</code> reasoning.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/Arkonix-AI/api-scavenger-public/releases/download/v0.9.3/api-scavenger-v0.9.3.apk">Download Signed APK</a>
+        <a class="btn btn-primary" href="https://github.com/Arkonix-AI/api-scavenger-public/releases/download/v0.9.4/api-scavenger-v0.9.4.apk">Download Signed APK</a>
         <a class="btn btn-outline" href="privacy.html">Privacy Policy</a>
         <a class="btn btn-outline" href="https://github.com/Arkonix-AI/api-scavenger-public/issues">Feedback &amp; Issues</a>
       </div>
       <div class="pills">
         <span class="pill"><strong>2.3 MB</strong> R8 Release APK</span>
         <span class="pill"><strong>0</strong> Cloud Backend / Analytics</span>
-        <span class="pill"><strong>112/112</strong> Automated Tests</span>
+        <span class="pill"><strong>171+</strong> Automated Tests</span>
         <span class="pill"><strong>API 36</strong> Android 16 Ready</span>
       </div>
     </header>
@@ -205,8 +205,9 @@
       <div class="card">
         <h3>// MODULAR SKILL.MD PACKS</h3>
         <p>
-          Create, inspect, refine, toggle, or roll back Markdown skills directly in chat with automatic versioning.
-          New v0.9.3 features: <code>/council</code> (parallel multi-model reasoning), <code>/deep-research</code> (intensive analysis), and <code>/ration</code> mode.
+          Create, inspect, refine, toggle, or roll back Markdown skills directly in chat with automatic versioning and
+          <code>agentskills.io</code> parity, security scanning, and <code>PENDING_APPROVAL</code> gating.
+          Includes <code>/council</code>, <code>/deep-research</code>, and <code>/ration</code>.
         </p>
       </div>
       <div class="card">
@@ -220,8 +221,8 @@
 
     <section class="verify-box">
       <strong>APK SHA-256:</strong>
-      <code class="sha-hash">bd694c4a804e8fe0bfd84a209b68f2b858f381d4a93fa607664dd52989174ad2</code>
-      <a class="btn btn-primary btn-sm" href="https://github.com/Arkonix-AI/api-scavenger-public/releases/download/v0.9.3/api-scavenger-v0.9.3.apk">Download</a>
+      <code class="sha-hash">6f90fb60608bee4de8466defd3dd8e33deaa075f532b1372cc843fdd4e4505e4</code>
+      <a class="btn btn-primary btn-sm" href="https://github.com/Arkonix-AI/api-scavenger-public/releases/download/v0.9.4/api-scavenger-v0.9.4.apk">Download</a>
     </section>
 
     <section class="highlight">
@@ -237,7 +238,7 @@
       <h2>// PRIVACY, SECURITY &amp; AGENT GUARDRAILS</h2>
       <ul>
         <li><strong>No Scavenger Cloud Backend:</strong> User-controlled connections directly from your phone to external AI services you choose. Zero developer servers, zero accounts, zero tracking.</li>
-        <li><strong>Encrypted Key Vault:</strong> Keys stay on-device in Android Keystore (<code>EncryptedSharedPreferences</code>) with <code>android:allowBackup="false"</code>.</li>
+        <li><strong>Encrypted Key Vault:</strong> Keys stay on-device in native Android Keystore (<code>AES-GCM</code>) with <code>android:allowBackup="false"</code>.</li>
         <li><strong>Tier 1 &amp; Tier 2 Memory Guard:</strong> Personal memory is automatically stripped before sending to Pollinations or free-training providers — even mid-failover.</li>
         <li><strong>Cross-Turn Prompt-Injection Taint Guard:</strong> When external web/URL/MCP content enters a turn, side-effect tools pause for 1-tap <em>Allow Once / Deny</em> approval, and background memory/skill learning is suppressed.</li>
         <li><strong>Auto-Heal Permission Containment:</strong> Background skill updates and Auto-Heal can never silently widen tool or MCP permissions without manual approval.</li>
