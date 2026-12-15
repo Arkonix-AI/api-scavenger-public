@@ -19,8 +19,10 @@
 
 ---
 
-## What's New (`v0.9.4`)
+## What's New (`v0.9.5`)
 
+- **Keyless + Keyed LLM7.io Starter:** Added **LLM7.io** (`api.llm7.io/v1`) as the built-in zero-key starter (streaming `gemma4:31b` / `gpt-oss:20b` with optional API key support for higher limits & pro models). Updated **Pollinations AI** (`gen.pollinations.ai/v1`) to require an `sk_` API key following Pollinations' gateway auth enforcement.
+- **Router Resilience & Cooldown Failover:** Fixed `All 0 routes failed` when all candidates are cooling down, added circuit-breaker / hedged failover improvements, and parsed LLM7 catalog modalities and context windows.
 - **Hermes Agent (`agentskills.io`) Skill Parity:** Full `agentskills.io` frontmatter (`category`, `tags`, `metadata.hermes.*`, `requires_toolsets`, multi-line descriptions), a Tier 0 skill catalog, atomic path-traversal-safe Tier 2 reference files (`skills/<slug>/references/`), and dynamic native tool unlocking on `skill_read`.
 - **Skill Security Scanning & Approval Gating:** Built-in `SkillAuditor.scanSecurity` automatically quarantines untrusted imports or learned skills that contain threats or request tool permissions into `PENDING_APPROVAL`.
 - **Smarter Failover & OpenRouter Pool Guard:** Healthy routes always outrank cooling routes during failover and diversity selection; OpenRouter upstream-pool `429` errors cool down only the affected model instead of quarantining the entire key slot. Updated with the latest Dec 2026 provider defaults and Pollinations `v1` endpoint.
@@ -33,7 +35,7 @@
 ## Core Features
 
 ### Free-First Multi-Provider Meta-Router
-- Pool free API keys across **Groq**, **Google AI Studio (Gemini)**, **NVIDIA NIM**, **GitHub Models**, **OpenRouter `:free`**, **OVHcloud**, **Cerebras**, **Mistral**, or local **Ollama / LM Studio** — plus zero-key **Pollinations** out of the box.
+- Pool free API keys across **Groq**, **Google AI Studio (Gemini)**, **NVIDIA NIM**, **GitHub Models**, **OpenRouter `:free`**, **Pollinations AI**, **OVHcloud**, **Cerebras**, **Mistral**, or local **Ollama / LM Studio** — plus zero-key **LLM7.io** out of the box.
 - **Multi-key pooling** per provider (`K1 → K2 → K3`) with a **Hard Wallet Guard** so paid keys are never touched while free or self-hosted routes are available (unless pinned in `MANUAL` mode).
 - **Bomb-proof failover & persisted telemetry:** Provider-interleaved failover, key-level `401/403` isolation, 24h `404` dead-model hiding, empty `HTTP 200` stream recovery, persisted EWMA speed telemetry (`ms`, `tok/s`), and 1-tap parallel Benchmark.
 
@@ -71,6 +73,6 @@
 ## Quick Start
 
 1. Download the latest signed APK from [GitHub Releases](https://github.com/Arkonix-AI/api-scavenger-public/releases) (Android 8.0+ / `minSdk 26`).
-2. Chat immediately via zero-key **Pollinations**, or open **Key Vault** to add free keys from **Groq**, **Google AI Studio**, **GitHub Models**, **NVIDIA NIM**, or **OpenRouter**.
+2. Chat immediately via zero-key **LLM7.io**, or open **Key Vault** to add free keys from **Groq**, **Google AI Studio**, **GitHub Models**, **NVIDIA NIM**, **OpenRouter**, or **Pollinations AI**.
 3. Type `/` in the chat bar to browse routing modes and Skill Packs.
 4. *(Optional)* Open **Drawer → LAN `/v1` Proxy** to share your phone's router over local Wi-Fi.
