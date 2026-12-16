@@ -19,16 +19,14 @@
 
 ---
 
-## What's New (`v0.9.5`)
+## What's New (`v1.0.0`)
 
-- **Keyless + Keyed LLM7.io Starter:** Added **LLM7.io** (`api.llm7.io/v1`) as the built-in zero-key starter (streaming `gemma4:31b` / `gpt-oss:20b` with optional API key support for higher limits & pro models). Updated **Pollinations AI** (`gen.pollinations.ai/v1`) to require an `sk_` API key following Pollinations' gateway auth enforcement.
-- **Router Resilience & Cooldown Failover:** Fixed `All 0 routes failed` when all candidates are cooling down, added circuit-breaker / hedged failover improvements, and parsed LLM7 catalog modalities and context windows.
-- **`agentskills.io` Skill Parity:** Full `agentskills.io` frontmatter (`category`, `tags`, `metadata.*`, `requires_toolsets`, multi-line descriptions), a Tier 0 skill catalog, atomic path-traversal-safe Tier 2 reference files (`skills/<slug>/references/`), and dynamic native tool unlocking on `skill_read`.
-- **Skill Security Scanning & Approval Gating:** Built-in `SkillAuditor.scanSecurity` automatically quarantines untrusted imports or learned skills that contain threats or request tool permissions into `PENDING_APPROVAL`.
-- **Smarter Failover & OpenRouter Pool Guard:** Healthy routes always outrank cooling routes during failover and diversity selection; OpenRouter upstream-pool `429` errors cool down only the affected model instead of quarantining the entire key slot. Updated with the latest Dec 2026 provider defaults and Pollinations `v1` endpoint.
-- **LAN `/v1` Tool-Call Parity & Hardening:** Full OpenAI and Anthropic tool-call parity for the local Wi-Fi proxy, hardened JSON parsing, and fail-closed auth restoration across `START_STICKY` restarts.
-- **Native Android Keystore AES-GCM Vault:** Replaced deprecated `security-crypto` with direct Android Keystore AES-GCM encryption, hard-fail locked-vault UI with retry, and hardened SQLite (`ChatDatabase` v9).
-- **Refreshed Design System:** New shared design tokens, **Linear Slate** default palette, simplified Settings screen, and unified `TextRewriter` pipeline for Compaction and Unsalad.
+- **P0 Privacy, Taint & LAN Security Hardening:** Enforced `minDataPolicy` privacy floors across threads and auxiliary routes, cross-turn external taint approval gating, SSRF/DNS-rebinding guards, LAN proxy `Origin` validation, masked token snippets, and strict OpenAI/Anthropic HTTP error handling.
+- **Responsive Off-Main-Thread Startup:** Moved heavy container, Android Keystore AES-GCM vault, and SQLite initialization off the main thread behind a splash gate.
+- **Smarter Router Failover & Escalating Cooldowns:** Added 5xx escalating cooldown backoffs, automatic reliability demotion, blank-stream failover guards, and consistent subagent routing modes.
+- **Reliable Multi-Step Tool Synthesis & Keyless News RSS:** Raised the tool loop budget (`6` rounds) with automatic last-round synthesis recovery, collapsible agent step summary cards, and keyless Google News RSS feeds alongside DuckDuckGo, Wikipedia, and GitHub search.
+- **`agentskills.io` Parity & Skill Security Gating:** Full frontmatter support, Tier 2 reference files, `SkillAuditor` quarantine gating (`PENDING_APPROVAL`), and draft validation.
+- **UI, Accessibility & Release Hardening:** Polished Compose layout behavior across portrait, landscape, and soft keyboard states, added semantic `Role.Switch` accessibility toggles, refined `Unsalad` cleanup, and verified R8 shrinking across 343 automated tests.
 
 ---
 
